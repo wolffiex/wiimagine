@@ -1,0 +1,20 @@
+/* Sizes follow the screen height: this is read on a TV from a few metres away. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #10181c; color: #f5efe4;
+  font: 500 2.6vh/1.35 system-ui, 'Noto Sans', 'DejaVu Sans', sans-serif; cursor: none; }
+#view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+#hud { position: fixed; inset: 4vh 5vw; pointer-events: none; }
+[hidden] { display: none !important; }
+
+#notice { position: fixed; left: 50%; bottom: 7vh; transform: translateX(-50%); max-width: 70vw;
+  padding: 2vh 3.4vh; border-radius: 2vh; background: #f5efe4; color: #1b2428; text-align: center;
+  box-shadow: 0 1vh 4vh #0008; }
+#notice strong { display: block; font-size: 3.8vh; }
+
+#error { position: fixed; inset: 9vh 9vw auto; max-height: 70vh; overflow: hidden; padding: 4vh;
+  border-radius: 2vh; background: #3a1512f2; border: 0.4vh solid #ff7a62; }
+#error strong { display: block; font-size: 4.4vh; margin-bottom: 1.5vh; }
+#error p { margin: 0 0 2vh; font-size: 3vh; white-space: pre-wrap; overflow-wrap: anywhere; }
+#error pre { margin: 0; font: 2vh/1.5 'DejaVu Sans Mono', monospace; opacity: 0.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#debug { position: fixed; top: 2vh; right: 2vh; margin: 0; padding: 1.6vh 2vh; border-radius: 1vh;
+  background: #0b1114d9; font: 2vh/1.5 'DejaVu Sans Mono', monospace; }

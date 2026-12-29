@@ -1,0 +1,23 @@
+# Shows the game on the TV. Start it by hand; it does not run at boot.
+# scripts/setup-host.sh fills in the user and folder.
+[Unit]
+Description=Wiimagine on the TV
+After=systemd-user-sessions.service bluetooth.service
+Conflicts=getty@tty1.service
+After=getty@tty1.service
+# Bring the text login back when the game stops.
+OnSuccess=getty@tty1.service
+OnFailure=getty@tty1.service
+
+[Service]
+User=@USER@
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+Environment=XDG_SESSION_TYPE=wayland WIIMAGINE_SOURCE=live
+EnvironmentFile=-/run/wiimagine.env
+ExecStart=@REPO@/kiosk/run.sh

@@ -1,0 +1,22 @@
+{
+  "name": "wii-games-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "mock": "node mock/cli.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "screens": "node scripts/screens.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "@types/ws": "^8.18.2",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "ws": "^8.23.4"
+  }
+}
